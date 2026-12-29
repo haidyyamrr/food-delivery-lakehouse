@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 0. Setup
 # MAGIC Creates the schema and a volume (a folder for files), then writes the synthetic CSV files.

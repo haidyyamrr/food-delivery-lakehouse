@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 2. Silver
 # MAGIC Fixes types and text, removes duplicates, and moves bad orders to a separate table with a reason.
@@ -34,3 +38,7 @@ q.assert_unique(orders, "order_id")
 q.assert_no_nulls(orders, ["order_ts", "customer_id", "restaurant_id", "amount_egp"])
 print("valid orders:", orders.count())
 spark.table(f"{config.DB}.rejected_orders").groupBy("reject_reason").count().show()
+
+# COMMAND ----------
+
+display(spark.table("workspace.food_delivery.rejected_orders"))
